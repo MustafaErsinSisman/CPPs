@@ -2,6 +2,8 @@
 # define SCALAR_CONVERTER_HPP
 
 # include <iostream>
+# include <string>
+# include <cstdlib>
 
 # define RST	"\033[0m"
 
