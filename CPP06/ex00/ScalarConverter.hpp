@@ -4,6 +4,8 @@
 # include <iostream>
 # include <string>
 # include <cstdlib>
+# include <bits/stdc++.h>
+# include <iomanip>
 
 # define RST	"\033[0m"
 
@@ -37,6 +39,8 @@ class ScalarConverter
 		~ScalarConverter();
 
 };
+
+void writeInfo(char c, int i, float f, double d);
 
 // std::ostream& operator<<(std::ostream& out, const ScalarConverter& b);
 

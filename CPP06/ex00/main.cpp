@@ -9,5 +9,7 @@ int main(int ac, char **av)
 	}
 
 	ScalarConverter::convert(av[1]);
+	float f = 123.0f;
+	std::cout << std::fixed << std::setprecision(1) << f << std::endl;
 	return 0;
 }
