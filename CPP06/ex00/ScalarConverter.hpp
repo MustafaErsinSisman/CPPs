@@ -4,8 +4,10 @@
 # include <iostream>
 # include <string>
 # include <cstdlib>
-# include <bits/stdc++.h>
+// # include <bits/stdc++.h> ? 
 # include <iomanip>
+// # include <exception> ?
+# include <cctype>
 
 # define RST	"\033[0m"
 
@@ -31,6 +33,11 @@ class ScalarConverter
 {
 	public:
 		static void convert(const std::string& literal);
+		class InvalidParameterException : public std::exception
+		{
+			public:
+				const char* what() const throw();
+		};
 
 	private:
 		ScalarConverter();
@@ -39,8 +46,6 @@ class ScalarConverter
 		~ScalarConverter();
 
 };
-
-void writeInfo(char c, int i, float f, double d);
 
 // std::ostream& operator<<(std::ostream& out, const ScalarConverter& b);
 

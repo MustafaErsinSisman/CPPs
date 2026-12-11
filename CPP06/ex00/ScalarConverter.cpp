@@ -15,9 +15,9 @@ ScalarConverter::ScalarConverter(const ScalarConverter& copy)
 
 ScalarConverter& ScalarConverter::operator=(const ScalarConverter& copy)
 {
+	(void) copy;
 	std::cout << Y	<< "ScalarConverter copy assignment operator called"
 			<< RST << std::endl;
-	(void) copy;
 	return *this;
 }
 
@@ -27,34 +27,75 @@ ScalarConverter::~ScalarConverter()
 			<< RST << std::endl;
 }
 
-void ScalarConverter::convert(const std::string& literal)
+const char* ScalarConverter::InvalidParameterException::what() const throw()
 {
-	// nan nanf inf inff impossible non-displayable
+	return "Error: Invalid Parameter!";
+}
 
-	if (literal.length() == 1)
+static bool isValidParameter(const std::string& literal)
+{
+	for (size_t i = 0; i < literal.size(); i++)
 	{
-		char c = literal.at(0);
-		writeInfo(c, static_cast<int>(c), static_cast<float>(c), static_cast<double>(c));
+		if (std::isspace(static_cast<unsigned char>(literal[i])))
+			return false;
 	}
 
-	if (literal.at(literal.length() - 1) == 'f')
+	return true;
+}
+
+static bool isPseudo(const std::string& literal)
+{
+	const char* pseudos[] = {"nan", "nanf", "inf", "inff", "+inf", "+inff", "-inf", "-inff"};
+
+	for (size_t i = 0; i < 8; i++)
 	{
-		float f = std::strtof(literal.c_str(), NULL);
-		writeInfo('\0', static_cast<int>(f), f, static_cast<double>(f)); 
+		if (literal == pseudos[i])
+			return true;
+	}
+	return false;
+}
+
+static void writeInfo(bool isPseudo, const std::string& literal)
+{
+	if (isPseudo)
+	{
+		std::cout << "char: impossible" << std::endl;
+		std::cout << "int: impossible" << std::endl;
+		if (literal[0] == '+' || literal[0] == '-')
+		{
+			std::cout << "float: " << literal.substr(0, 4) << "f" << std::endl;
+			std::cout << "double: " << literal.substr(0, 4) << std::endl;
+
+		}
+		else
+		{
+			std::cout << "float: " << literal.substr(0, 3) << "f" << std::endl;
+			std::cout << "double: " << literal.substr(0, 3) << std::endl; 
+		}
+	}
+	else
+	{
+		std::cout << "char: " << std::endl;
+		std::cout << "int: " << std::endl;
+		std::cout << "float: " << std::endl;
+		std::cout << "double: " << std::endl;
+
 	}
 }
-void writeInfo(char c, int i, float f, double d)
+
+void ScalarConverter::convert(const std::string& literal)
 {
-	if (c)
-		std::cout << "char: " << c << std::endl;
-	else
-		std::cout << "nondisplayable" << std::endl;
-	if (i)
-		std::cout << "int: " << i << std::endl;
-	if (f)
-		std::cout << "float: " << std::fixed << std::setprecision(1) << f << "f" << std::endl;
-	if (d)
-		std::cout << "double: " << std::fixed << std::setprecision(1) << d << std::endl;
+	if (literal.size() == 0 || !isValidParameter(literal))
+		throw InvalidParameterException();
+
+	if (isPseudo(literal))
+	{
+		writeInfo(true, literal);
+	}
+	else if (literal.size() == 1)
+	{
+		
+	}
 }
 
 // std::ostream& operator<<(std::ostream& out, const ScalarConverter& b)
