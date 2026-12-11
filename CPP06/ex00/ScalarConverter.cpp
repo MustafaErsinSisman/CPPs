@@ -1,38 +1,16 @@
 #include "ScalarConverter.hpp"
 
-ScalarConverter::ScalarConverter()
-{
-	std::cout << G	<< "ScalarConverter default constructor called"
-			<< RST << std::endl;
-}
+ScalarConverter::ScalarConverter() {}
 
-ScalarConverter::ScalarConverter(const ScalarConverter& copy)
-{
-	(void) copy;
-	std::cout << B	<< "ScalarConverter copy constructor called"
-			<< RST << std::endl;
-}
+ScalarConverter::ScalarConverter(const ScalarConverter& copy) { (void) copy; }
 
-ScalarConverter& ScalarConverter::operator=(const ScalarConverter& copy)
-{
-	(void) copy;
-	std::cout << Y	<< "ScalarConverter copy assignment operator called"
-			<< RST << std::endl;
-	return *this;
-}
+ScalarConverter& ScalarConverter::operator=(const ScalarConverter& copy) { (void) copy; return *this; }
 
-ScalarConverter::~ScalarConverter()
-{
-	std::cout << R	<< "ScalarConverter destructor called"
-			<< RST << std::endl;
-}
+ScalarConverter::~ScalarConverter() {}
 
-const char* ScalarConverter::InvalidParameterException::what() const throw()
-{
-	return "Error: Invalid Parameter!";
-}
+const char* ScalarConverter::InvalidParameterException::what() const throw() { return "Error: Invalid Parameter!"; }
 
-static bool isValidParameter(const std::string& literal)
+static bool isThereAWhiteSpace(const std::string& literal)
 {
 	for (size_t i = 0; i < literal.size(); i++)
 	{
@@ -43,63 +21,66 @@ static bool isValidParameter(const std::string& literal)
 	return true;
 }
 
-static bool isPseudo(const std::string& literal)
+static bool isPseudo(const std::string& l)
 {
-	const char* pseudos[] = {"nan", "nanf", "inf", "inff", "+inf", "+inff", "-inf", "-inff"};
-
-	for (size_t i = 0; i < 8; i++)
-	{
-		if (literal == pseudos[i])
-			return true;
-	}
-	return false;
+	return (l == "nan" || l == "nanf"
+		|| l == "inf" || l == "inff"
+		|| l == "+inf" || l == "+inff"
+		|| l == "-inf" || l == "-inff");
 }
 
-static void writeInfo(bool isPseudo, const std::string& literal)
+static bool isValidParameter(const std::string& l)
 {
-	if (isPseudo)
-	{
-		std::cout << "char: impossible" << std::endl;
-		std::cout << "int: impossible" << std::endl;
-		if (literal[0] == '+' || literal[0] == '-')
-		{
-			std::cout << "float: " << literal.substr(0, 4) << "f" << std::endl;
-			std::cout << "double: " << literal.substr(0, 4) << std::endl;
+	int dotCount = 0;
 
-		}
-		else
+	if (l.size() == 0 || !isThereAWhiteSpace(l))
+		return false;
+	if (!isPseudo(l))
+	{
+		for (size_t i = 0; i < l.length(); i++)
 		{
-			std::cout << "float: " << literal.substr(0, 3) << "f" << std::endl;
-			std::cout << "double: " << literal.substr(0, 3) << std::endl; 
-		}
+			if (l[i] == '.')
+				dotCount++;
+			if (dotCount > 1)
+				return false;
+			if (isalpha(l[i]) && l[l.length() - 1] != 'f')
+				return false;
+		}		
 	}
+	return true;
+}
+
+static void writePseudo(const std::string& l)
+{
+	std::string p;
+	std::cout << "char: impossible" << std::endl;
+	std::cout << "int: impossible" << std::endl;
+
+	if (l == "nan" || l == "nanf")
+		p = "nan";
+	else if (l == "inf" || l == "+inf" || l == "inff" || l == "+inff")
+		p = "+inf";
 	else
-	{
-		std::cout << "char: " << std::endl;
-		std::cout << "int: " << std::endl;
-		std::cout << "float: " << std::endl;
-		std::cout << "double: " << std::endl;
+		p = "-inf";
 
-	}
+	std::cout << "float: " << p << "f" << std::endl;
+	std::cout << "double: " << p << std::endl;
+}
+
+static void writeLiteral(const std::string& l)
+{
+	std::cout << "lit: " << l << std::endl;
 }
 
 void ScalarConverter::convert(const std::string& literal)
 {
-	if (literal.size() == 0 || !isValidParameter(literal))
+	
+	if (!isValidParameter(literal))
 		throw InvalidParameterException();
-
+	else
+		std::cout << "valid" << std::endl;
 	if (isPseudo(literal))
-	{
-		writeInfo(true, literal);
-	}
-	else if (literal.size() == 1)
-	{
-		
-	}
+		writePseudo(literal);
+	else
+		writeLiteral(literal);
 }
-
-// std::ostream& operator<<(std::ostream& out, const ScalarConverter& b)
-// {
-// 	out << GB << b.getName() << ", ScalarConverter grade " << b.getGrade() << "." << RST << std::endl;
-// 	return out;
-// }

@@ -4,10 +4,10 @@
 # include <iostream>
 # include <string>
 # include <cstdlib>
-// # include <bits/stdc++.h> ? 
 # include <iomanip>
-// # include <exception> ?
+# include <exception>
 # include <cctype>
+# include <limits>
 
 # define RST	"\033[0m"
 
@@ -46,7 +46,5 @@ class ScalarConverter
 		~ScalarConverter();
 
 };
-
-// std::ostream& operator<<(std::ostream& out, const ScalarConverter& b);
 
 #endif
