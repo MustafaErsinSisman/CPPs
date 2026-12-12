@@ -39,11 +39,15 @@ static bool isValidParameter(const std::string& l)
 	{
 		for (size_t i = 0; i < l.length(); i++)
 		{
+			if (l[i] == '+' || l[i] == '-')
+				i++;
 			if (l[i] == '.')
 				dotCount++;
-			if (dotCount > 1)
+			if (dotCount > 1 || (l[i] == '.' && i + 1 == l.length()))
 				return false;
-			if (isalpha(l[i]) && l[l.length() - 1] != 'f')
+			if (!(std::isdigit(l[i]) || l[i] == '.') && i + 1 != l.length())
+				return false;
+			if (l[i] == 'f' && i + 1 == l.length() && dotCount != 1)
 				return false;
 		}		
 	}
@@ -67,9 +71,32 @@ static void writePseudo(const std::string& l)
 	std::cout << "double: " << p << std::endl;
 }
 
+static void writeChar(const double d)
+{
+	if (d >= 0 && d <= 127)
+	{
+		if (std::isprint(static_cast<char>(d)))
+			std::cout << "char: " << static_cast<char>(d) << std::endl;
+		else
+			std::cout << "char: Non displayable" << std::endl;
+	}
+	else
+		std::cout << "char: impossible" << std::endl;
+}
+
+// static void writeInt(const double d)
+// {
+
+// }
+
 static void writeLiteral(const std::string& l)
 {
-	std::cout << "lit: " << l << std::endl;
+	const double d = std::atof(l.c_str());
+	
+	writeChar(d);
+	// writeInt(d);
+	// writeFloat(d);
+	// writeDouble(d);
 }
 
 void ScalarConverter::convert(const std::string& literal)
@@ -77,8 +104,6 @@ void ScalarConverter::convert(const std::string& literal)
 	
 	if (!isValidParameter(literal))
 		throw InvalidParameterException();
-	else
-		std::cout << "valid" << std::endl;
 	if (isPseudo(literal))
 		writePseudo(literal);
 	else
