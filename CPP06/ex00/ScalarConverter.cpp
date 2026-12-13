@@ -25,6 +25,8 @@ static bool isValidParameter(const std::string& l)
 
 	if (l.length() == 0)
 		return false;
+	if (l.length() == 1 && std::isprint(l[0]))
+		return true;
 	if (isPseudo(l))
 		return true;
 	if (l[i] == '+' || l[i] == '-')
@@ -65,8 +67,14 @@ static void writePseudo(const std::string& l)
 	std::cout << "double: " << p << std::endl;
 }
 
-static void writeChar(const double d)
+static void writeChar(const double d, const std::string& l)
 {
+	if (l.length() == 1)
+	{
+		std::cout << "char: " << l << std::endl;
+		return ;
+	}
+		
 	if (d >= 0 && d <= 127)
 	{
 		if (std::isprint(static_cast<unsigned char>(d)))
@@ -78,24 +86,39 @@ static void writeChar(const double d)
 		std::cout << "char: impossible" << std::endl;
 }
 
-static void writeInt(const double d)
+static void writeInt(const double d, const std::string& l)
 {
+	if (l.length() == 1)
+	{
+		std::cout << "int: " << static_cast<int>(l[0]) << std::endl;
+		return ;
+	}
 	if (d < static_cast<double>(INT_MIN) || d > static_cast<double>(INT_MAX))
 		std::cout << "int: impossible" << std::endl;
 	else
 		std::cout << "int: " << static_cast<int>(d) << std::endl;
 }
 
-static void writeFloat(const double d)
+static void writeFloat(const double d, const std::string& l)
 {
+	if (l.length() == 1)
+	{
+		std::cout << "float: " << static_cast<float>(l[0]) << std::endl;
+		return ;
+	}
 	if (d < -static_cast<double>(FLT_MAX) || d > static_cast<double>(FLT_MAX))
 		std::cout << "float: impossible" << std::endl;
 	else
 		std::cout << "float: " << std::fixed << std::setprecision(1) << static_cast<float>(d) << "f" << std::endl;
 }
 
-static void writeDouble(const double d)
+static void writeDouble(const double d, const std::string& l)
 {
+	if (l.length() == 1)
+	{
+		std::cout << "double: " << static_cast<double>(l[0]) << std::endl;
+		return ;
+	}
 	if (d == HUGE_VAL || d == -HUGE_VAL)
 		std::cout << "double: impossible" << std::endl;
 	else
@@ -106,10 +129,10 @@ static void writeLiteral(const std::string& l)
 {
 	const double d = std::atof(l.c_str());
 	
-	writeChar(d);
-	writeInt(d);
-	writeFloat(d);
-	writeDouble(d);
+	writeChar(d, l);
+	writeInt(d, l);
+	writeFloat(d, l);
+	writeDouble(d, l);
 }
 
 void ScalarConverter::convert(const std::string& literal)
