@@ -7,7 +7,7 @@
 # include <iomanip>
 # include <exception>
 # include <cctype>
-# include <limits>
+# include <climits>
 
 # define RST	"\033[0m"
 

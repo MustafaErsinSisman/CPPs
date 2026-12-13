@@ -10,17 +10,6 @@ ScalarConverter::~ScalarConverter() {}
 
 const char* ScalarConverter::InvalidParameterException::what() const throw() { return "Error: Invalid Parameter!"; }
 
-// static bool isThereAWhiteSpace(const std::string& literal)
-// {
-// 	for (size_t i = 0; i < literal.size(); i++)
-// 	{
-// 		if (std::isspace(static_cast<unsigned char>(literal[i])))
-// 			return false;
-// 	}
-
-// 	return true;
-// }
-
 static bool isPseudo(const std::string& l)
 {
 	return (l == "nan" || l == "nanf"
@@ -89,18 +78,26 @@ static void writeChar(const double d)
 		std::cout << "char: impossible" << std::endl;
 }
 
-// static void writeInt(const double d)
-// {
+static void writeInt(const double d)
+{
+	if (static_cast<int>(d) < INT_MIN || static_cast<int>(d) > INT_MAX)
+		std::cout << "int: Non displayable" << std::endl;
+	else
+		std::cout << "int: " << static_cast<int>(d) << std::endl;
+}
 
-// }
+static void writeFloat(const double d)
+{
+	
+}
 
 static void writeLiteral(const std::string& l)
 {
 	const double d = std::atof(l.c_str());
 	
 	writeChar(d);
-	// writeInt(d);
-	// writeFloat(d);
+	writeInt(d);
+	writeFloat(d);
 	// writeDouble(d);
 }
 
