@@ -69,8 +69,8 @@ static void writeChar(const double d)
 {
 	if (d >= 0 && d <= 127)
 	{
-		if (std::isprint(static_cast<char>(d)))
-			std::cout << "char: " << static_cast<char>(d) << std::endl;
+		if (std::isprint(static_cast<unsigned char>(d)))
+			std::cout << "char: " << static_cast<unsigned char>(d) << std::endl;
 		else
 			std::cout << "char: Non displayable" << std::endl;
 	}
@@ -80,15 +80,26 @@ static void writeChar(const double d)
 
 static void writeInt(const double d)
 {
-	if (static_cast<int>(d) < INT_MIN || static_cast<int>(d) > INT_MAX)
-		std::cout << "int: Non displayable" << std::endl;
+	if (d < static_cast<double>(INT_MIN) || d > static_cast<double>(INT_MAX))
+		std::cout << "int: impossible" << std::endl;
 	else
 		std::cout << "int: " << static_cast<int>(d) << std::endl;
 }
 
 static void writeFloat(const double d)
 {
-	
+	if (d < -static_cast<double>(FLT_MAX) || d > static_cast<double>(FLT_MAX))
+		std::cout << "float: impossible" << std::endl;
+	else
+		std::cout << "float: " << std::fixed << std::setprecision(1) << static_cast<float>(d) << "f" << std::endl;
+}
+
+static void writeDouble(const double d)
+{
+	if (d == HUGE_VAL || d == -HUGE_VAL)
+		std::cout << "double: impossible" << std::endl;
+	else
+		std::cout << "double: " << std::fixed << std::setprecision(1) << d << std::endl;
 }
 
 static void writeLiteral(const std::string& l)
@@ -98,7 +109,7 @@ static void writeLiteral(const std::string& l)
 	writeChar(d);
 	writeInt(d);
 	writeFloat(d);
-	// writeDouble(d);
+	writeDouble(d);
 }
 
 void ScalarConverter::convert(const std::string& literal)

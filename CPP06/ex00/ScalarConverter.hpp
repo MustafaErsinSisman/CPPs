@@ -8,6 +8,8 @@
 # include <exception>
 # include <cctype>
 # include <climits>
+# include <cfloat>
+# include <cmath>
 
 # define RST	"\033[0m"
 
