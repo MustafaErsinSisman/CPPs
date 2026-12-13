@@ -10,16 +10,16 @@ ScalarConverter::~ScalarConverter() {}
 
 const char* ScalarConverter::InvalidParameterException::what() const throw() { return "Error: Invalid Parameter!"; }
 
-static bool isThereAWhiteSpace(const std::string& literal)
-{
-	for (size_t i = 0; i < literal.size(); i++)
-	{
-		if (std::isspace(static_cast<unsigned char>(literal[i])))
-			return false;
-	}
+// static bool isThereAWhiteSpace(const std::string& literal)
+// {
+// 	for (size_t i = 0; i < literal.size(); i++)
+// 	{
+// 		if (std::isspace(static_cast<unsigned char>(literal[i])))
+// 			return false;
+// 	}
 
-	return true;
-}
+// 	return true;
+// }
 
 static bool isPseudo(const std::string& l)
 {
@@ -32,24 +32,29 @@ static bool isPseudo(const std::string& l)
 static bool isValidParameter(const std::string& l)
 {
 	int dotCount = 0;
+	size_t i = 0;
 
-	if (l.size() == 0 || !isThereAWhiteSpace(l))
+	if (l.length() == 0)
 		return false;
-	if (!isPseudo(l))
+	if (isPseudo(l))
+		return true;
+	if (l[i] == '+' || l[i] == '-')
+		i++;
+	if (!std::isdigit(l[i]))
+		return false;
+	for (; i < l.length(); i++)
 	{
-		for (size_t i = 0; i < l.length(); i++)
+		if (l[i] == '.')
 		{
-			if (l[i] == '+' || l[i] == '-')
-				i++;
-			if (l[i] == '.')
-				dotCount++;
-			if (dotCount > 1 || (l[i] == '.' && i + 1 == l.length()))
+			dotCount++;
+			if (dotCount > 1 || i + 1 == l.length() || l[i + 1] == 'f')
 				return false;
-			if (!(std::isdigit(l[i]) || l[i] == '.') && i + 1 != l.length())
-				return false;
-			if (l[i] == 'f' && i + 1 == l.length() && dotCount != 1)
-				return false;
-		}		
+			continue;
+		}
+		if (i + 1 != l.length() && !std::isdigit(l[i]))
+			return false;
+		else if (i + 1 == l.length() && ((l[i] == 'f' && dotCount != 1) ||  (l[i] != 'f' && !std::isdigit(l[i]))))
+			return false;
 	}
 	return true;
 }
