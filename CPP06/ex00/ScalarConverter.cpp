@@ -25,13 +25,13 @@ static bool isValidParameter(const std::string& l)
 
 	if (l.length() == 0)
 		return false;
-	if (l.length() == 1 && std::isprint(l[0]))
+	if (l.length() == 1 && std::isprint(static_cast<unsigned char>(l[0])))
 		return true;
 	if (isPseudo(l))
 		return true;
 	if (l[i] == '+' || l[i] == '-')
 		i++;
-	if (!std::isdigit(l[i]))
+	if (!std::isdigit(static_cast<unsigned char>(l[i])))
 		return false;
 	for (; i < l.length(); i++)
 	{
@@ -42,9 +42,9 @@ static bool isValidParameter(const std::string& l)
 				return false;
 			continue;
 		}
-		if (i + 1 != l.length() && !std::isdigit(l[i]))
+		if (i + 1 != l.length() && !std::isdigit(static_cast<unsigned char>(l[i])))
 			return false;
-		else if (i + 1 == l.length() && ((l[i] == 'f' && dotCount != 1) ||  (l[i] != 'f' && !std::isdigit(l[i]))))
+		else if (i + 1 == l.length() && ((l[i] == 'f' && dotCount != 1) ||  (l[i] != 'f' && !std::isdigit(static_cast<unsigned char>(l[i])))))
 			return false;
 	}
 	return true;
@@ -69,7 +69,7 @@ static void writePseudo(const std::string& l)
 
 static void writeChar(const double d, const std::string& l)
 {
-	if (l.length() == 1)
+	if (l.length() == 1 && !std::isdigit(static_cast<unsigned char>(l[0])))
 	{
 		std::cout << "char: " << l << std::endl;
 		return ;
@@ -103,7 +103,7 @@ static void writeFloat(const double d, const std::string& l)
 {
 	if (l.length() == 1)
 	{
-		std::cout << "float: " << static_cast<float>(l[0]) << std::endl;
+		std::cout << "float: " << std::fixed << std::setprecision(1) << static_cast<float>(l[0]) << "f" << std::endl;
 		return ;
 	}
 	if (d < -static_cast<double>(FLT_MAX) || d > static_cast<double>(FLT_MAX))
@@ -116,7 +116,7 @@ static void writeDouble(const double d, const std::string& l)
 {
 	if (l.length() == 1)
 	{
-		std::cout << "double: " << static_cast<double>(l[0]) << std::endl;
+		std::cout << "double: " << std::fixed << std::setprecision(1) << static_cast<double>(l[0]) << std::endl;
 		return ;
 	}
 	if (d == HUGE_VAL || d == -HUGE_VAL)
