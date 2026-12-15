@@ -71,14 +71,14 @@ static void writeChar(const double d, const std::string& l)
 {
 	if (l.length() == 1 && !std::isdigit(static_cast<unsigned char>(l[0])))
 	{
-		std::cout << "char: " << l << std::endl;
+		std::cout << "char: '" << l + "'" << std::endl;
 		return ;
 	}
 		
 	if (d >= 0 && d <= 127)
 	{
 		if (std::isprint(static_cast<unsigned char>(d)))
-			std::cout << "char: " << static_cast<unsigned char>(d) << std::endl;
+			std::cout << "char: '" << static_cast<unsigned char>(d) << "'" << std::endl;
 		else
 			std::cout << "char: Non displayable" << std::endl;
 	}
@@ -88,7 +88,7 @@ static void writeChar(const double d, const std::string& l)
 
 static void writeInt(const double d, const std::string& l)
 {
-	if (l.length() == 1)
+	if (l.length() == 1 && !std::isdigit(static_cast<unsigned char>(l[0])))
 	{
 		std::cout << "int: " << static_cast<int>(l[0]) << std::endl;
 		return ;
@@ -101,7 +101,7 @@ static void writeInt(const double d, const std::string& l)
 
 static void writeFloat(const double d, const std::string& l)
 {
-	if (l.length() == 1)
+	if (l.length() == 1 && !std::isdigit(static_cast<unsigned char>(l[0])))
 	{
 		std::cout << "float: " << std::fixed << std::setprecision(1) << static_cast<float>(l[0]) << "f" << std::endl;
 		return ;
@@ -114,7 +114,7 @@ static void writeFloat(const double d, const std::string& l)
 
 static void writeDouble(const double d, const std::string& l)
 {
-	if (l.length() == 1)
+	if (l.length() == 1 && !std::isdigit(static_cast<unsigned char>(l[0])))
 	{
 		std::cout << "double: " << std::fixed << std::setprecision(1) << static_cast<double>(l[0]) << std::endl;
 		return ;
