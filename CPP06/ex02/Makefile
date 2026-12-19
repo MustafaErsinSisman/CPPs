@@ -9,10 +9,10 @@ OBJS		= $(SRCS:.cpp=.o)
 
 RM		= rm -f
 
+all: $(NAME)
+
 $(OBJS): %.o: %.cpp
 	@$(CXX) $(CXXFLAGS) -c $< -o $@
-
-all: $(NAME)
 
 $(NAME): $(OBJS)
 	@$(CXX) $(CXXFLAGS) $(OBJS) -o $(NAME)
@@ -21,7 +21,7 @@ clean:
 	@$(RM) $(OBJS)
 
 fclean: clean
-	@$(RM) $(NAME)
+	@$(RM) $(NAME)																													
 
 run:all
 	@./${NAME}

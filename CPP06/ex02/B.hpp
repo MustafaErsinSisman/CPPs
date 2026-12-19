@@ -1,5 +1,5 @@
-#ifndef B_HPP
-# define B_HPP
+#ifndef B
+# define B
 
 # include "Base.hpp"
 
