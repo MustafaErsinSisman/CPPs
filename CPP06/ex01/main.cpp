@@ -1,20 +1,53 @@
-# include "ScalarConverter.hpp"
+# include "Serializer.hpp"
 
-int main(int ac, char **av)
+int main()
 {
-	if (ac != 2)
-	{
-		std::cerr << "Please enter one parameter." << std::endl;
-		std::exit(EXIT_FAILURE);
-	}
+	Data data;
+	data.s = "Mershim's data";
+	data.i = 9;
+	data.f = 9.9f;
+	data.d = 9.9;
+	data.c = '9';
+	data.b = true;
 
-	try
-	{
-		ScalarConverter::convert(av[1]);
-	}
-	catch(const std::exception& e)
-	{
-		std::cerr << e.what() << std::endl;
-	}
+	std::cout << G;
+	std::cout << "Data address is " << &data << std::endl;
+	std::cout << "Data name is " << data.s << std::endl;
+	std::cout << "Data integer is " << data.i << std::endl;
+	std::cout << "Data float is " << data.f << std::endl;
+	std::cout << "Data double is " << data.d << std::endl;
+	std::cout << "Data character is " << data.c << std::endl;
+	std::cout << "Data boolean is " << data.b << std::endl;
+	std::cout << RST << std::endl;
+
+	uintptr_t raw = Serializer::serialize(&data);
+
+	std::cout << B;
+	std::cout << "Data serialized..." << std::endl;
+	std::cout << "Serialized data address is " << &raw << std::endl;
+	std::cout << "Serialized data value is " << raw << std::endl;
+	std::cout << RST << std::endl;
+
+
+	Data* newData = Serializer::deserialize(raw);
+
+	std::cout << R;
+	std::cout << "Data deserialized..." << std::endl;
+	std::cout << "New Data addresses : " << newData << std::endl;
+	std::cout << "Data name is " << newData->s << std::endl;
+	std::cout << "Data integer is " << newData->i << std::endl;
+	std::cout << "Data float is " << newData->f << std::endl;
+	std::cout << "Data double is " << newData->d << std::endl;
+	std::cout << "Data character is " << newData->c << std::endl;
+	std::cout << "Data boolean is " << newData->b << std::endl;
+	std::cout << RST << std::endl;
+
+	std::cout << Y;
+	std::cout << "Serialize results" << std::endl;
+	if (&data == newData)
+		std::cout << "[Success] " << std::endl;
+	else
+		std::cout << "[Error]" << std::endl;
+	std::cout << RST << std::endl;
 	return 0;
 }

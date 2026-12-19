@@ -3,13 +3,7 @@
 
 # include <iostream>
 # include <string>
-# include <cstdlib>
-# include <iomanip>
-# include <exception>
-# include <cctype>
-# include <climits>
-# include <cfloat>
-# include <cmath>
+# include <stdint.h>
 
 # define RST	"\033[0m"
 
@@ -31,15 +25,21 @@
 # define CB	"\033[46m"
 # define WB	"\033[47m"
 
+struct Data
+{
+	std::string	s;
+	int		i;
+	float		f;
+	double		d;
+	char 		c;
+	bool		b;
+};
+
 class Serializer
 {
 	public:
-		static void convert(const std::string& literal);
-		class InvalidParameterException : public std::exception
-		{
-			public:
-				const char* what() const throw();
-		};
+		static uintptr_t serialize(Data* ptr);
+		static Data* deserialize(uintptr_t raw);
 
 	private:
 		Serializer();
