@@ -24,7 +24,7 @@ fclean: clean
 	@$(RM) $(NAME)
 
 run:all
-	@./${NAME}
+	@./${NAME} $(ARGS)
 
 leak:all
 	@valgrind --leak-check=full --show-leak-kinds=all ./${NAME} $(ARGS)
