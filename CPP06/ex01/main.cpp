@@ -49,5 +49,15 @@ int main()
 	else
 		std::cout << "[Error]" << std::endl;
 	std::cout << RST << std::endl;
+
+	std::cout << "Another example" << std::endl;
+	float f = 3.14f;
+	int* i = reinterpret_cast<int*>(&f);
+
+	std::cout << "Float: " << f << std::endl;
+	std::cout << "Float address: " << &f << std::endl;
+	std::cout << "Int*: " << *i << std::endl;
+	std::cout << "Int: " << i << std::endl;
+	std::cout << "Int address: " << &i <<std::endl;
 	return 0;
 }
