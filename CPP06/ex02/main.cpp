@@ -29,6 +29,8 @@ void identify(Base* p)
 		std::cout << "The actual type of the object pointed to by p is B." << std::endl;
 	else if (dynamic_cast<C*>(p))
 		std::cout << "The actual type of the object pointed to by p is C." << std::endl;
+	else
+		std::cout << R << "Wrong cast!" << RST << std::endl;
 }
 
 void identify(Base& p)
