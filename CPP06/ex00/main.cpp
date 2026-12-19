@@ -4,7 +4,7 @@ int main(int ac, char **av)
 {
 	if (ac != 2)
 	{
-		std::cerr << R << "Error: Please enter one parameter." << std::endl;
+		std::cerr << R << "Error: Please enter one parameter." << RST << std::endl;
 		std::exit(EXIT_FAILURE);
 	}
 
