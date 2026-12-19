@@ -56,6 +56,7 @@ void identify(Base& p)
 		return;
 	}
 	catch(std::exception&) {}
+	std::cout << R << "Wrong cast!" << RST << std::endl;
 }
 
 int main()
