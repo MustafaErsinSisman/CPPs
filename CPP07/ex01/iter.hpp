@@ -1,9 +1,9 @@
-#ifndef SCALAR_CONVERTER_HPP
-# define SCALAR_CONVERTER_HPP
+#ifndef ITER_HPP
+# define ITER_HPP
 
 # include <iostream>
 # include <string>
-# include <exception>
+#include <cstddef>
 
 # define RST	"\033[0m"
 
@@ -25,22 +25,21 @@
 # define CB	"\033[46m"
 # define WB	"\033[47m"
 
-class ScalarConverter
+template <typename T, typename F>
+void	iter(T* arr, const std::size_t len, F ft)
 {
-	public:
-		static void convert(const std::string& literal);
-		class InvalidParameterException : public std::exception
-		{
-			public:
-				const char* what() const throw();
-		};
-
-	private:
-		ScalarConverter();
-		ScalarConverter(const ScalarConverter& copy);
-		ScalarConverter& operator=(const ScalarConverter& copy);
-		~ScalarConverter();
-
-};
+	if (!arr || !ft)
+	{
+		std::cout << R << "Null parameter!" << RST << std::endl;
+		return ;
+	}
+	if (len == 0)
+	{
+		std::cout << R << "Array length is 0!" << RST << std::endl;
+		return ;
+	}
+	for (std::size_t i = 0; i < len; i++)
+		ft(arr[i]);
+}
 
 #endif
