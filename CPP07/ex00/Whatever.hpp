@@ -1,9 +1,8 @@
-#ifndef SCALAR_CONVERTER_HPP
-# define SCALAR_CONVERTER_HPP
+#ifndef WHATEVER_HPP
+# define WHATEVER_HPP
 
 # include <iostream>
 # include <string>
-# include <exception>
 
 # define RST	"\033[0m"
 
@@ -25,22 +24,29 @@
 # define CB	"\033[46m"
 # define WB	"\033[47m"
 
-class ScalarConverter
+template <typename T>
+void	swap(T& first, T& second)
 {
-	public:
-		static void convert(const std::string& literal);
-		class InvalidParameterException : public std::exception
-		{
-			public:
-				const char* what() const throw();
-		};
+	T	temp = first;
 
-	private:
-		ScalarConverter();
-		ScalarConverter(const ScalarConverter& copy);
-		ScalarConverter& operator=(const ScalarConverter& copy);
-		~ScalarConverter();
+	first = second;
+	second = temp;
+}
 
-};
+template <typename T>
+const T&	min(const T& first, const T& second)
+{
+	if (first < second)
+		return first;
+	return second;
+}
+
+template <typename T>
+const T&	max(const T& first, const T& second)
+{
+	if (first > second)
+		return first;
+	return second;
+}
 
 #endif
