@@ -1,5 +1,5 @@
-#ifndef SCALAR_CONVERTER_HPP
-# define SCALAR_CONVERTER_HPP
+#ifndef ARRAY_HPP
+# define ARRAY_HPP
 
 # include <iostream>
 # include <string>
@@ -25,21 +25,19 @@
 # define CB	"\033[46m"
 # define WB	"\033[47m"
 
-class ScalarConverter
+template <typename T>
+class Array
 {
 	public:
-		static void convert(const std::string& literal);
-		class InvalidParameterException : public std::exception
-		{
-			public:
-				const char* what() const throw();
-		};
+		T Array();
+		T Array(unsigned int n);
+		T Array(const Array& copy);
+		Array& operator=(const Array& copy);
+		~Array();
 
+		unsigned int size();
 	private:
-		ScalarConverter();
-		ScalarConverter(const ScalarConverter& copy);
-		ScalarConverter& operator=(const ScalarConverter& copy);
-		~ScalarConverter();
+		unsigned int _n;
 
 };
 

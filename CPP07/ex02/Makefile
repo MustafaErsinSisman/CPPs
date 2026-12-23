@@ -1,9 +1,9 @@
-NAME		= whatever
+NAME		= array
 
 CXX		= c++
 CXXFLAGS	= -Wall -Wextra -Werror -std=c++98
 
-SRCS		= main.cpp Base.cpp
+SRCS		= main.cpp Array.tpp
 
 OBJS		= $(SRCS:.cpp=.o)
 
@@ -21,7 +21,7 @@ clean:
 	@$(RM) $(OBJS)
 
 fclean: clean
-	@$(RM) $(NAME)																													
+	@$(RM) $(NAME)
 
 run:all
 	@./${NAME}
