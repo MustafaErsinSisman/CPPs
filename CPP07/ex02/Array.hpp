@@ -3,7 +3,9 @@
 
 # include <iostream>
 # include <string>
-# include <exception>
+# include <cstdlib>
+# include <ctime>
+# include <stdexcept>
 
 # define RST	"\033[0m"
 
@@ -29,16 +31,23 @@ template <typename T>
 class Array
 {
 	public:
-		T Array();
-		T Array(unsigned int n);
-		T Array(const Array& copy);
+		Array();
+		Array(unsigned int n);
+		Array(const Array& copy);
 		Array& operator=(const Array& copy);
 		~Array();
 
-		unsigned int size();
+		T& operator[](unsigned int n); //? neden [] için operator overload kullanıyoruz
+		const T& operator[](unsigned int n) const; //? neden const için ayrı yaptık önceki egzersideki gibi tek fonksiyon ile yapamaz mıyız niye ayrıdık 
+
+		unsigned int size() const;
+
 	private:
-		unsigned int _n;
+		T* _arr;
+		unsigned int _len;
 
 };
+
+# include "Array.tpp"
 
 #endif
