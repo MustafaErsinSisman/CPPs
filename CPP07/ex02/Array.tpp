@@ -23,7 +23,7 @@ Array<T>& Array<T>::operator=(const Array& copy)
 {
 	if (this == &copy)
 		return *this;
-	delete[] _arr; //? neden silip yeni adres veriyoruz
+	delete[] _arr;
 	_len = copy._len;
 	if(_len == 0)
 	{
@@ -43,7 +43,7 @@ template <typename T>
 T& Array<T>::operator[](unsigned int n)
 {
 	if (n >= _len)
-		throw std::out_of_range("Error: Index is out of range!"); //? std::exception fırlat demiş ama bu sayılıyor mu
+		throw std::out_of_range("Error: Index is out of range!");
 	return _arr[n];
 	
 }
@@ -59,5 +59,5 @@ const T& Array<T>::operator[](unsigned int n) const
 template <typename T>
 unsigned int Array<T>::size() const
 {
-    return _len;
+	return _len;
 }

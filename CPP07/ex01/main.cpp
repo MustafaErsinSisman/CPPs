@@ -28,9 +28,9 @@ int main( void )
 	::iter(arr4, 2, printNonConst<double>);
 
 	std::cout << R << "\nWrong examples: " << std::endl;
-	::iter(static_cast<const int*>(0), 2, printConst<int>);
-	::iter(arr1, 0, printConst<int>);
-	::iter(arr2, 2, static_cast<void (*)(const std::string)>(0));
+	::iter<const int, void (*)(const int&) >(0, 2, printConst<int>);
+	::iter<const int, void (*)(const int&) >(arr1, 0, printConst<int>);
+	::iter<std::string, void (*)(std::string&) >(arr2, 2, 0);
 
 	return 0;
 }

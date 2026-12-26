@@ -9,7 +9,7 @@ int main(int, char**)
 	Array<int> numbers(MAX_VAL);
 	int* mirror = new int[MAX_VAL];
 
-	std::srand(static_cast<unsigned int>(std::time(NULL)));
+	std::srand(std::time(NULL));
 
 	for (int i = 0; i < MAX_VAL; i++)
 	{
@@ -23,8 +23,8 @@ int main(int, char**)
 		Array<int> tmp = numbers;
 		Array<int> test(tmp);
 		if (tmp.size() > 0)
-			tmp[0] = -999999;
-		if (numbers[0] == -999999)
+			tmp[0] = -999999999;
+		if (numbers[0] == -999999999)
 		{
 			std::cerr << R << "Shallow copy detected!" << std::endl;
 			delete[] mirror;
@@ -52,7 +52,7 @@ int main(int, char**)
 
 	try
 	{
-		(void)empty[0]; //? bu neden hata veriyor
+		(void)empty[0];
 	}
 	catch (const std::exception& e)
 	{
@@ -83,10 +83,10 @@ int main(int, char**)
 
 	std::cout << G << strinArr[0] << " " << strinArr[1] << std::endl;
 
-	std::cout << B << "The difference between int and int(): " << std::endl;
+	std::cout << B << "\nThe difference between int and int(): " << std::endl;
 	int* a = new int();
 	int* b = new int;
-	std::cout << Y << *a << " " << *b << std::endl;
+	std::cout << Y << *a << " " << *b << RST << std::endl;
 	
 	delete[] mirror;
 	return 0;

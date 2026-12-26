@@ -37,8 +37,8 @@ class Array
 		Array& operator=(const Array& copy);
 		~Array();
 
-		T& operator[](unsigned int n); //? neden [] için operator overload kullanıyoruz
-		const T& operator[](unsigned int n) const; //? neden const için ayrı yaptık önceki egzersideki gibi tek fonksiyon ile yapamaz mıyız niye ayrıdık 
+		T& operator[](unsigned int n);
+		const T& operator[](unsigned int n) const;
 
 		unsigned int size() const;
 
