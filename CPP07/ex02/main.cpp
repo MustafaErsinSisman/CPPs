@@ -81,13 +81,16 @@ int main(int, char**)
 	strinArr[0] = "Merlin";
 	strinArr[1] = "Shimmer";
 
-	std::cout << G << strinArr[0] << " " << strinArr[1] << std::endl;
+	std::cout << G << strinArr[0] << " " << strinArr[1] << RST << std::endl;
 
-	std::cout << B << "\nThe difference between int and int(): " << std::endl;
-	int* a = new int();
-	int* b = new int;
-	std::cout << Y << *a << " " << *b << RST << std::endl;
-	
+	// std::cout << B << "\nThe difference between int and int(): " << RST << std::endl;
+	// int* a = new int();
+	// int* b = new int;
+	// std::cout << Y << *a << " UB-> " << *b << RST << std::endl;
+	// delete a;
+	// delete b;
+
 	delete[] mirror;
+	
 	return 0;
 }
